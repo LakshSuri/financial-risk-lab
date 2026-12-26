@@ -66,3 +66,29 @@ def test_distribution():
     assert len(
         workspace(0).get("plotly_chart")
     ) == 2
+
+
+@pytest.mark.parametrize("i,k,v", [
+    (2, "spread", -.05),
+    (3, "target", .09),
+    (5, "window", 500),
+    (6, "window", 125),
+    (7, "block", 1)
+])
+def test_controls(i, k, v):
+    app = workspace(i)
+
+    if i in (2, 3):
+        app.slider[0].set_value(
+            round(v*100)
+        ).run()
+    else:
+        app.select_slider[1].set_value(v).run()
+
+    assert not app.exception
+
+    pd.testing.assert_frame_equal(
+        app.dataframe[0].value,
+        study(i, **{k:v}),
+        check_dtype=False
+    )

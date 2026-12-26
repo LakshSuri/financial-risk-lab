@@ -47,3 +47,16 @@ def test_level(i):
         study(i, p=.99),
         check_dtype=False
     )
+
+
+@pytest.mark.parametrize("key", [
+    "losses", "tails", "stress", "reverse",
+    "attribution", "rolling", "coverage", "bootstrap"
+])
+def test_library(key):
+    app = workspace(0)
+
+    app.selectbox[0].set_value(key).run()
+
+    assert not app.exception
+    assert len(app.get("download_button")) == 3

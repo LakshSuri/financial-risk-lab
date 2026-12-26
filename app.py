@@ -161,3 +161,34 @@ st.caption(
     "Synthetic observations only · Educational research "
     "· No market connection"
 )
+
+with st.expander("Recorded research library"):
+    st.caption(
+        "Fixed baseline · Seed 42 · 97.5% confidence "
+        "· 250 training days"
+    )
+
+    key = st.selectbox(
+        "Recorded study",
+        KEYS,
+        index=i
+    )
+
+    image = ROOT/"results"/"figures"/(key+".png")
+    csv = ROOT/"results"/"data"/(key+".csv")
+
+    st.image(str(image), width="stretch")
+
+    st.download_button(
+        "Download baseline figure",
+        image.read_bytes(),
+        image.name,
+        "image/png"
+    )
+
+    st.download_button(
+        "Download baseline CSV",
+        csv.read_bytes(),
+        csv.name,
+        "text/csv"
+    )

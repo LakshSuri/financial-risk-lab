@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="512" height="512" viewBox="0 0 512 512">
+<title>Risk distribution</title>
+<rect width="512" height="512" rx="105" fill="#23251F"/>
+<path d="M350 299 Q385 377 457 384 V407 H350Z"
+fill="#FF925F"/>
+<path d="M55 384 C164 384 158 90 238 90 S334 384 457 384"
+stroke="#A5D5BD" fill="none" stroke-width="22"
+stroke-linecap="round"/>
+<path d="M350 155V410" stroke="#FF925F"
+stroke-width="15" stroke-dasharray="24 15"/>
+</svg>

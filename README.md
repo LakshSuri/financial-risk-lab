@@ -1,6 +1,6 @@
 # Financial Risk Laboratory
 
-**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Technical Report](research/technical_report.md) · [Research Datasets](results/data) · [Research Figures](results/figures)**
+**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Live Application](https://financial-risk-research-lab.streamlit.app/) · [Technical Report](research/technical_report.md) · [Research Datasets](results/data) · [Research Figures](results/figures)**
 
 A computational finance research project investigating
 loss distributions, statistical tail estimation,

@@ -60,3 +60,9 @@ def test_library(key):
 
     assert not app.exception
     assert len(app.get("download_button")) == 3
+
+
+def test_distribution():
+    assert len(
+        workspace(0).get("plotly_chart")
+    ) == 2

@@ -192,3 +192,33 @@ with st.expander("Recorded research library"):
         csv.name,
         "text/csv"
     )
+
+if i == 0:
+    st.subheader("Loss distributions by regime")
+
+    fig = go.Figure()
+
+    for j, (flag, g) in enumerate(d.groupby("Stress")):
+        fig.add_histogram(
+            x=g.Loss,
+            histnorm="probability",
+            opacity=.65,
+            xbins=dict(size=.0025),
+            bingroup="loss",
+            name="Stress" if flag else "Calm",
+            marker_color=COLORS[j]
+        )
+
+    fig.update_layout(barmode="overlay")
+
+    chart(
+        fig,
+        "Daily loss",
+        "Within-regime frequency",
+        "xy"
+    )
+
+    st.caption(
+        "Each regime is normalized separately. "
+        "State labels are excluded from forecasts."
+    )
